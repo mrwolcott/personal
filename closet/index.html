@@ -293,8 +293,16 @@ header p{margin:0;color:var(--mute);font-size:13px}
     box(back, f.x + 1, 63.6, 3, f.w - 2, 0.4, 1, 0xffd27a, false, { emissive: 0xffc04d });   // light strip
     foldedStack(back, f.x + 2, 64.7, 5, 11, 13); foldedStack(back, f.x + 14.5, 64.7, 5, 11, 13); foldedStack(back, f.x + 26.5, 64.7, 5, 10, 13);
     x += 39.375;
-    // 4. Pocket bay, tucked behind the jog: double hang.
-    doubleHang(19.625);
+    // 4. Pocket bay, tucked behind the jog: all shelves.
+    f = frame(back, x, 0, 19.625, PAX_DEEP, PAX_H, +1);
+    [15.5, 28, 40.5, 53, 65.5].forEach(function (sy) { shelf(back, f, sy); });
+    foldedStack(back, f.x + 2.5, 3.3, 5, 14, 14);
+    box(back, f.x + 2.5, 16.2, 5, 14, 8, 13, 0xe9e2d2, true);
+    foldedStack(back, f.x + 2.5, 28.7, 5, 14, 14);
+    foldedStack(back, f.x + 2.5, 41.2, 5, 14, 14);
+    box(back, f.x + 3, 53.7, 5, 13, 8, 12, 0x8a5a3b, true);
+    foldedStack(back, f.x + 2.5, 66.2, 5, 14, 14);
+    x += 19.625;
     // One shelf across the top at the 80 in. line, meeting the end-wall shelves, with bins left of the hatch.
     box(back, 12, 79.25, 0, 144, 0.75, PAX_DEEP, SHELF, true);
     [27, 51, 75].forEach(function (bx) {
@@ -351,7 +359,7 @@ header p{margin:0;color:var(--mute);font-size:13px}
     dbl: label('Double hang', 38.7, 100, 23),
     lng: label('Long hang', 68.3, 94, 23),
     hero: label('Drawers + jewelry', 102.8, 100, 23),
-    pocket: label('Double hang', 132.3, 70, 23),
+    pocket: label('Shelves', 132.3, 70, 23),
     hatch: label('Attic hatch', 123, 110, 14),
     shoes: label('Shoes', 43.7, 100, 64),
     boots: label('Boots, shoes, bags', 73.2, 94, 64),
